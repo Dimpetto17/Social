@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MiniSocial — Вход</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">MiniSocial</div>
+  </header>
+
+  <main class="container">
+    <section class="card auth-card">
+      <h2>Вход / Регистрация</h2>
+      <div class="cols">
+        <div class="col">
+          <label>Имя</label>
+          <input id="name" class="field" placeholder="Как тебя звать?" />
+          <label>Пароль</label>
+          <input id="pass" class="field" type="password" placeholder="Пароль" />
+          <div class="row" style="margin-top:10px">
+            <button id="btnRegister">Зарегистрироваться</button>
+            <button id="btnLogin" class="ghost">Войти</button>
+          </div>
+          <small class="muted">Аватар и описание можно поменять в профиле после входа.</small>
+        </div>
+        <div class="col">
+          <div class="card mini">
+            <h3>Быстрый доступ</h3>
+            <p>Если хочешь — создам демо-аккаунты при первом запуске.</p>
+            <div class="row">
+              <button id="goFeed" class="ghost">Перейти в ленту</button>
+              <button id="reset" class="ghost">Сбросить данные</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info">
+      <h4>Как это работает</h4>
+      <p>Прототип — локально. Регистрация и посты хранятся в браузере. Чтобы работать как сайт, открой другие страницы: <a href="feed.html">Лента</a>, <a href="profile.html">Профиль</a>, <a href="messages.html">Сообщения</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">MiniSocial — локальный прототип. Данные в localStorage.</footer>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('btnRegister').onclick = () => {
+  const n = document.getElementById('name').value.trim();
+  const p = document.getElementById('pass').value;
+  ui_register(n,p);
+};
+document.getElementById('btnLogin').onclick = () => {
+  const n = document.getElementById('name').value.trim();
+  const p = document.getElementById('pass').value;
+  ui_login(n,p);
+};
+document.getElementById('goFeed').onclick = ()=>{ location.href='feed.html' }
+document.getElementById('reset').onclick = ()=> {
+  if(confirm('Очистить все данные прототипа?')) { localStorage.removeItem('sn_users'); localStorage.removeItem('sn_posts'); localStorage.removeItem('sn_messages'); localStorage.removeItem('sn_session'); location.reload(); }
+};
+
+// автосоздание демо, если нужно
+maybeCreateDemo();
+</script>
+</body>
+</html>
